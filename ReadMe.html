@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My Notes are Mine</title><style>body{font:17px/1.6 system-ui,sans-serif;color:#17203b;background:#f5f7fb;margin:0}main{max-width:850px;margin:auto;padding:32px 24px;background:white}h1,h2,h3{line-height:1.25;color:#263c82}h2{margin-top:2em}pre{overflow:auto;background:#eef2fa;padding:16px;border-radius:8px}code{font-family:Consolas,monospace}li{margin:.3em 0}</style></head><body><main><h1>My Notes are Mine</h1>
+<p>Aplicativo de notas para Android e Windows. As notas s&#227;o armazenadas localmente e podem ser editadas, organizadas e exportadas.</p>
+<h2>Funcionalidades</h2>
+<h3>Organiza&#231;&#227;o</h3>
+<ul>
+<li>Criar, editar e excluir notas.</li>
+<li>Selecionar v&#225;rias notas com um toque prolongado e confirmar a exclus&#227;o.</li>
+<li>Fechar a sele&#231;&#227;o tocando fora da lista.</li>
+<li>Buscar por t&#237;tulo, conte&#250;do e tags.</li>
+<li>Ordenar pela data e hora de cria&#231;&#227;o ou modifica&#231;&#227;o.</li>
+<li>Adicionar e remover tags.</li>
+<li>Salvar as altera&#231;&#245;es automaticamente.</li>
+</ul>
+<h3>Editor</h3>
+<ul>
+<li>Aplicar negrito, it&#225;lico, t&#237;tulos e par&#225;grafos.</li>
+<li>Aplicar e remover marca-texto amarelo transl&#250;cido.</li>
+<li>Inserir imagens e ajustar seu tamanho.</li>
+<li>Escolher o fundo de cada nota entre Padr&#227;o, Papelaria, &#205;ndigo, Oceano, Espacial e Neutro.</li>
+<li>Alternar entre os temas claro e escuro. Os fundos se adaptam ao tema.</li>
+</ul>
+<h3>Exporta&#231;&#227;o</h3>
+<ul>
+<li>Exportar uma nota ou uma sele&#231;&#227;o em PDF ou TXT.</li>
+<li>Reunir exporta&#231;&#245;es de m&#250;ltiplas notas em um arquivo ZIP.</li>
+<li>Exportar todas as notas em CSV, com datas e tags.</li>
+<li>Importar um CSV pelo &#237;cone de pasta na tela inicial.</li>
+<li>No Android, compartilhar arquivos pelo menu do sistema.</li>
+</ul>
+<h3>Importa&#231;&#227;o CSV</h3>
+<p>O arquivo deve conter exatamente os campos <code>id</code>, <code>titulo</code>, <code>conteudo</code>, <code>criadaEm</code>, <code>modificadaEm</code>, <code>tags</code> e <code>fundo</code>. A ordem das colunas pode variar. Campos com nomes diferentes fazem a importa&#231;&#227;o ser recusada sem alterar as notas.</p>
+<p>Notas com o mesmo ID s&#227;o atualizadas quando a vers&#227;o importada &#233; mais recente. Notas com t&#237;tulo e conte&#250;do id&#234;nticos s&#227;o ignoradas para evitar duplicatas. A tela mostra as quantidades antes da confirma&#231;&#227;o.</p>
+<p>O CSV cont&#233;m refer&#234;ncias das imagens. Os arquivos de imagem separados n&#227;o s&#227;o inclu&#237;dos no backup CSV.</p>
+<h2>Identidade visual</h2>
+<p>O &#237;cone usa p&#225;ginas em azul e &#237;ndigo com sombras suaves. A tela de abertura usa fundo &#237;ndigo e a marca My Notes are Mine.</p>
+<p>Os arquivos de origem e o script de gera&#231;&#227;o est&#227;o em <code>assets/branding-draft/</code>. Os recursos utilizados pelo aplicativo ficam em <code>assets/</code>.</p>
+<h2>Tecnologias</h2>
+<ul>
+<li>Expo e React Native com TypeScript.</li>
+<li>Expo Router para navega&#231;&#227;o.</li>
+<li>AsyncStorage para notas e prefer&#234;ncias.</li>
+<li>Arquivos locais no Android e IndexedDB na web e no Windows para imagens.</li>
+<li>Electron para o aplicativo Windows.</li>
+</ul>
+<h2>Executar localmente</h2>
+<p>Instale as depend&#234;ncias com <code>npm install</code>.</p>
+<pre><code>
+npx expo start
+</code></pre>
+<p>Para abrir a vers&#227;o web, pressione <code>w</code> no terminal do Expo.</p>
+<h2>Verificar o projeto</h2>
+<pre><code>
+npx tsc --noEmit
+npx expo lint
+</code></pre>
+<h2>Gerar builds</h2>
+<h3>Android</h3>
+<p>Para compilar localmente sem conta Expo, instale o Android Studio com o SDK Android e um JDK compat&#237;vel. Para testar no emulador, crie um dispositivo virtual no Device Manager.</p>
+<p>No Windows, depois de instalar as ferramentas e as depend&#234;ncias do projeto, gere o projeto nativo e compile o APK de release.</p>
+<pre><code>
+npx expo prebuild --platform android
+Set-Location android
+.\gradlew.bat app:assembleRelease
+Set-Location ..
+</code></pre>
+<p>O APK fica em <code>android/app/build/outputs/apk/release/</code>. A primeira compila&#231;&#227;o pode precisar de internet para baixar componentes do Gradle e do SDK.</p>
+<h3>Android com Expo Build</h3>
+<p>Entre na sua conta Expo e vincule o projeto ao servi&#231;o de builds, caso ainda n&#227;o esteja vinculado.</p>
+<pre><code>
+npx eas-cli@latest login
+npx eas-cli@latest build --platform android --profile preview
+</code></pre>
+<p>O perfil <code>preview</code> gera um APK para instala&#231;&#227;o direta. O perfil <code>production</code> gera um AAB para distribui&#231;&#227;o pela loja.</p>
+<h3>Windows</h3>
+<pre><code>
+npm run windows:preview
+npm run windows:unpacked
+npm run windows:build
+</code></pre>
+<p>O primeiro comando abre o aplicativo local. O segundo gera uma pasta execut&#225;vel. O terceiro gera o instalador em <code>dist-electron/</code>.</p>
+<h2>Estrutura</h2>
+<ul>
+<li><code>src/app/</code> cont&#233;m as rotas do Expo Router.</li>
+<li><code>src/screens/</code> cont&#233;m as telas.</li>
+<li><code>src/components/</code> cont&#233;m os componentes reutiliz&#225;veis.</li>
+<li><code>src/editor/</code> cont&#233;m o editor e a convers&#227;o de conte&#250;do.</li>
+<li><code>src/storage/</code> cont&#233;m o armazenamento local.</li>
+<li><code>src/export/</code> cont&#233;m a gera&#231;&#227;o de arquivos.</li>
+<li><code>src/context/</code> cont&#233;m o estado compartilhado.</li>
+<li><code>electron/</code> cont&#233;m a inicializa&#231;&#227;o do aplicativo Windows.</li>
+</ul>
+<h2>Dados e manuten&#231;&#227;o</h2>
+<p>Cada nota possui t&#237;tulo, conte&#250;do HTML, datas, tags e fundo. As imagens s&#227;o armazenadas separadamente e referenciadas pelo conte&#250;do da nota.</p>
+<p>O armazenamento usa a chave <code>notes_v4</code>. Vers&#245;es antigas s&#227;o migradas ao carregar as notas.</p>
+<p>Antes de publicar uma vers&#227;o, verifique os temas claro e escuro, a persist&#234;ncia ap&#243;s reabrir o aplicativo e a exporta&#231;&#227;o de arquivos nas plataformas dispon&#237;veis.</p></main></body></html>

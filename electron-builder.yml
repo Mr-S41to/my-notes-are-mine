@@ -1,0 +1,14 @@
+appId: com.matheus.blocodenotas
+productName: My Notes are Mine
+directories:
+  output: dist-electron
+extraMetadata:
+  main: electron/main.mjs
+files:
+  - electron/main.mjs
+  - web-build/**/*
+  - package.json
+  - node_modules/electron-serve/**/*
+win:
+  icon: assets/icon.ico
+  target: nsis

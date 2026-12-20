@@ -1,28 +1,52 @@
 {
-  "name": "bloco-de-notas",
+  "name": "my-notes-are-mine",
   "version": "1.0.0",
-  "main": "index.ts",
+  "main": "expo-router/entry",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
     "@expo/vector-icons": "^15.0.2",
     "@react-native-async-storage/async-storage": "2.2.0",
+    "electron-serve": "^3.0.1",
     "expo": "~58.1.4",
+    "expo-constants": "~58.0.16",
+    "expo-document-picker": "~58.0.5",
+    "expo-file-system": "~58.0.18",
     "expo-font": "~58.0.12",
+    "expo-image-picker": "~58.0.10",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.1.1",
+    "expo-sharing": "~58.0.24",
+    "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.6",
+    "expo-system-ui": "~58.0.7",
+    "jspdf": "^4.2.1",
+    "jszip": "^3.10.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.2",
-    "react-native-web": "^0.21.4"
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "^0.21.4",
+    "react-native-webview": "14.0.1"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "test:csv": "node scripts/test-csv-import.cjs",
+    "windows:preview": "expo export --platform web --output-dir web-build && electron electron/main.mjs",
+    "windows:build": "expo export --platform web --output-dir web-build && node electron/prepare-build.cjs && electron-builder --projectDir .expo/windows-package --config electron-builder.json --win",
+    "windows:unpacked": "expo export --platform web --output-dir web-build && node electron/prepare-build.cjs && electron-builder --projectDir .expo/windows-package --config electron-builder.json --win --dir"
   },
   "private": true
 }
