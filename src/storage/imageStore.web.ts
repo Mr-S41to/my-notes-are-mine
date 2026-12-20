@@ -39,3 +39,13 @@ export async function getImageData(id: string): Promise<string> {
     request.onerror = () => reject(request.error);
   }).finally(() => db.close());
 }
+
+export async function putImageData(id: string, data: string): Promise<void> {
+  const db = await openImages();
+  await new Promise<void>((resolve, reject) => {
+    const transaction = db.transaction('images', 'readwrite');
+    transaction.objectStore('images').put(data, id);
+    transaction.oncomplete = () => resolve();
+    transaction.onerror = () => reject(transaction.error);
+  }).finally(() => db.close());
+}

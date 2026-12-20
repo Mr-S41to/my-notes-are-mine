@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { exportNotes, type ExportFormat } from '../export/noteExport';
-import { exportCsvBackup } from '../export/csvBackup';
+import { exportNotesBackup } from '../backup/notesBackup';
 import type { Note } from '../types/note';
 
 export function useNoteExport() {
@@ -23,6 +23,6 @@ export function useNoteExport() {
   return {
     busy, error, clearError,
     exportSelected: (notes: Note[], format: ExportFormat) => run(() => exportNotes(notes, format)),
-    backup: (notes: Note[]) => run(() => exportCsvBackup(notes)),
+    backup: (notes: Note[]) => run(() => exportNotesBackup(notes)),
   };
 }

@@ -3,7 +3,7 @@ import { Pressable, SafeAreaView, StyleSheet, Text, useColorScheme } from 'react
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { loadNotes, saveNotes } from '../storage/notes';
 import type { Note } from '../types/note';
-import { mergeNotes } from '../import/csvImport';
+import { mergeNotes } from '../backup/mergeNotes';
 
 const THEME_KEY = 'theme_preference';
 type ThemePreference = 'light' | 'dark';
